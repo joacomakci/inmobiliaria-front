@@ -19,7 +19,6 @@ export class Contact {
 
   contactForm = this.fb.group({
     firstName: ['', Validators.required],
-    lastName: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
     phone: [''],
     message: ['', Validators.required],
@@ -39,7 +38,6 @@ export class Contact {
     this.leadsService
       .create({
         firstName: formValue.firstName!,
-        lastName: formValue.lastName!,
         email: formValue.email!,
         phone: formValue.phone || undefined,
         message: formValue.message!,
