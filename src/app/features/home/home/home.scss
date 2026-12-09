@@ -1,8 +1,15 @@
 .hero {
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
   background: var(--color-primary-light);
   padding: 80px 48px;
   display: flex;
   justify-content: center;
+
+  h1 {
+    text-align: center;
+  }
 
   &__search {
     background: white;
@@ -24,17 +31,25 @@
       margin-bottom: 2px;
     }
 
-    select {
+    select,
+    input {
+      width: 100%;
+      padding: 0;
       border: none;
       font-family: var(--font-family);
       font-size: 0.95rem;
       font-weight: 500;
       background: transparent;
-      cursor: pointer;
 
-      &:focus {
-        outline: none;
+      &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 4px;
+        border-radius: 4px;
       }
+    }
+
+    select {
+      cursor: pointer;
     }
   }
 
@@ -51,5 +66,39 @@
   h2 {
     text-align: center;
     margin-bottom: 32px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  &__status {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--color-text-muted);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 48px 20px;
+
+    &__search {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      border-radius: var(--radius-card);
+      padding: 16px;
+    }
+
+    &__field {
+      padding: 8px 4px;
+    }
+  }
+
+  .featured {
+    padding: 32px 20px;
   }
 }

@@ -1,20 +1,53 @@
 <section class="hero">
-  <div class="hero__search">
+  <h1>Encontrá tu próxima propiedad</h1>
+
+  <form class="hero__search" (ngSubmit)="search()">
     <div class="hero__field">
-      <label>Operación</label>
-      <select [(ngModel)]="operation" name="operation">
+      <label for="operation">Operación</label>
+      <select id="operation" [(ngModel)]="operation" name="operation">
         <option value="alquiler">Alquilar</option>
         <option value="venta">Comprar</option>
       </select>
     </div>
 
-    <button class="btn btn--primary hero__search-btn" (click)="search()">
-      Buscar
-    </button>
-  </div>
+    <div class="hero__field">
+      <label for="type">Tipo</label>
+      <select id="type" [(ngModel)]="type" name="type">
+        <option value="">Todos</option>
+        <option value="casa">Casa</option>
+        <option value="departamento">Departamento</option>
+        <option value="terreno">Terreno</option>
+        <option value="local">Local</option>
+        <option value="oficina">Oficina</option>
+      </select>
+    </div>
+
+    <div class="hero__field">
+      <label for="city">Localidad</label>
+      <input id="city" type="text" [(ngModel)]="city" name="city" placeholder="Ciudad o barrio" />
+    </div>
+
+    <button type="submit" class="btn btn--primary hero__search-btn">Buscar</button>
+  </form>
 </section>
 
 <section class="featured">
   <h2>Propiedades Destacadas</h2>
-  <!-- acá va el grid de destacadas, en el próximo paso -->
+
+  @if (loading()) {
+    <p class="featured__status">Cargando propiedades...</p>
+  } @else if (error()) {
+    <p class="featured__status">No pudimos cargar las propiedades. Intentá recargar la página.</p>
+  } @else {
+    <div class="featured__grid">
+      @for (property of featured(); track property.id) {
+        <app-property-card [property]="property" />
+      } @empty {
+        <p class="featured__status">
+          Por ahora no hay destacadas. Mirá todas las propiedades
+          <a routerLink="/alquilar">en alquiler</a> o <a routerLink="/comprar">en venta</a>.
+        </p>
+      }
+    </div>
+  }
 </section>

@@ -11,6 +11,7 @@ export interface PropertyFilters {
   minPrice?: number;
   maxPrice?: number;
   rooms?: number;
+  featured?: boolean;
 }
 
 @Injectable({
@@ -32,10 +33,6 @@ export class PropertiesService {
     }
 
     return this.http.get<Property[]>(this.baseUrl, { params });
-  }
-
-  findOne(id: string): Observable<Property> {
-    return this.http.get<Property>(`${this.baseUrl}/${id}`);
   }
 
   findBySlug(slug: string): Observable<Property> {
