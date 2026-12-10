@@ -13,6 +13,7 @@ describe('PropertyGallery', () => {
 
     fixture = TestBed.createComponent(PropertyGallery);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('images', [{ id: '1', url: '/casa.jpg', order: 0 }]);
     await fixture.whenStable();
   });
 
